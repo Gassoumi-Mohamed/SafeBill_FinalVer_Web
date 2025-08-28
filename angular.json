@@ -14,18 +14,24 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
+            "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              "src/favicon.ico",
+              "src/assets",
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets/loginTemplate",
+                "output": "/assets/loginTemplate/"
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/assets/loginTemplate/css/bootstrap.min.css",
+              "src/assets/loginTemplate/css/style.css"  
+            ],
+            "scripts": [
+              "src/assets/loginTemplate/js/main.js"  
             ]
           },
           "configurations": {
@@ -76,14 +82,19 @@
             ],
             "tsConfig": "tsconfig.spec.json",
             "assets": [
+              "src/favicon.ico",
+              "src/assets",
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets/loginTemplate",
+                "output": "/assets/loginTemplate/"
               }
             ],
             "styles": [
-              "src/styles.css"
-            ]
+              "src/styles.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css"
+            ],
+            "scripts": []
           }
         }
       }

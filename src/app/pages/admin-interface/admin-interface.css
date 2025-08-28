@@ -1,0 +1,82 @@
+.container-clients {
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Titre */
+.container-clients h2 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Bouton Ajouter client */
+.btn-add {
+  background: linear-gradient(45deg, #007bff, #00c6ff);
+  border: none;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.btn-add:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+/* Tableau */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #007bff;
+  color: white;
+}
+
+.table th, .table td {
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #f2f6fc;
+}
+
+.table tbody tr:hover {
+  background: #e9f2ff;
+  transition: 0.2s;
+}
+
+/* Badge rôle */
+.role-badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
+}
+
+.role-client {
+  background: #28a745;
+}
+.role-admin {
+  background: #dc3545;
+}
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover {
+  background-color: #f0f0f0;
+}

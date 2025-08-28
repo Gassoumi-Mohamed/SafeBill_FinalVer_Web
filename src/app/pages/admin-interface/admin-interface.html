@@ -1,0 +1,44 @@
+<div class="container-clients mt-4">
+  <!-- Header avec titre et bouton logout -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Liste des Clients</h2>
+    <app-logout>
+      <button class="btn btn-danger btn-sm">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </app-logout>
+  </div>
+
+  <!-- Bouton ajouter un admin -->
+  <!-- <div class="mb-3">
+    <button class="btn btn-success btn-sm" (click)="goToAddAdmin()">
+      + Ajouter un admin
+    </button>
+  </div> -->
+
+  <!-- Tableau des clients -->
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Rôle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clients" 
+          (click)="goToClientFactures(client.id)" 
+          class="clickable-row" 
+          style="cursor: pointer;">
+        <td>{{ client.nom }}</td>
+        <td>{{ client.prenom }}</td>
+        <td>{{ client.email }}</td>
+        <td>
+          <span class="badge bg-primary" *ngIf="client.role === 'CLIENT'">Client</span>
+          <span class="badge bg-warning text-dark" *ngIf="client.role === 'ADMIN'">Admin</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

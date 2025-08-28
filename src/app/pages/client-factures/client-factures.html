@@ -1,0 +1,50 @@
+<div class="container-factures">
+  <button class="btn-back" (click)="goBack()">← Retour</button>
+
+  <h2>Factures du client {{ clientId }}</h2>
+
+  <button class="btn-add" (click)="toggleAddForm()">
+    + Ajouter Facture
+  </button>
+
+  <!-- Formulaire d'ajout -->
+  <div *ngIf="showAddForm" class="form-add-facture">
+    <label>Numéro :</label>
+    <input type="text" [(ngModel)]="newFacture.numero" placeholder="Numéro de la facture">
+
+    <label>Montant :</label>
+    <input type="number" [(ngModel)]="newFacture.montant" placeholder="Montant en DT">
+
+    <button class="btn-submit" (click)="addFacture()">Ajouter</button>
+  </div>
+
+  <div *ngIf="isLoading">Chargement des factures...</div>
+
+  <table *ngIf="!isLoading && factures.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>Numéro</th>
+        <th>Montant</th>
+        <th>Date d'émission</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of factures">
+        <td>{{ f.numero }}</td>
+        <td>{{ f.montant }} DT</td>
+        <td>{{ f.dateEmission }}</td>
+        <td>
+          <span [ngClass]="{'status-paid': f.statutFacture==='PAYEE', 'status-unpaid': f.statutFacture!=='PAYEE'}">
+            {{ f.statutFacture }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && factures.length === 0">
+    <p>Aucune facture trouvée pour ce client.</p>
+  </div>
+</div>
+

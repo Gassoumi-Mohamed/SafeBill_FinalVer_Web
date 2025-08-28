@@ -1,0 +1,17 @@
+/* Style spécifique pour le bouton Submit */
+.submit-btn {
+  background-color: red !important; /* Rouge Ooredoo */
+  border-color: red !important;
+  color: white !important;
+}
+
+.submit-btn:hover {
+  background-color: #c51f2d !important; /* Rouge plus foncé au survol */
+  border-color: #c51f2d !important;
+}
+
+.submit-btn:disabled {
+  background-color: #cccccc !important;
+  border-color: #cccccc !important;
+  cursor: not-allowed;
+}

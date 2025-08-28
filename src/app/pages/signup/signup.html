@@ -1,0 +1,60 @@
+<p>signup works!</p>
+  <div class="half">
+    <div class="bg order-1 order-md-2" style="background-image: url('assets/loginTemplate/images/logo.png');" ></div>
+   
+
+<div class="container register-container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg p-4">
+        <h3 class="text-center mb-4">Create account?</h3>
+
+        <!-- Affichage des erreurs serveur -->
+        <div *ngIf="errorMessage" class="alert alert-danger mb-4">
+          {{ errorMessage }}
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+          <div class="form-group mb-3">
+            <label>Nom</label>
+            <input type="text" class="form-control" [(ngModel)]="user.nom" name="nom" required>
+          </div>
+
+          <div class="form-group mb-3">
+            <label>Prénom</label>
+            <input type="text" class="form-control" [(ngModel)]="user.prenom" name="prenom" required>
+          </div>
+
+          <div class="form-group mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" [(ngModel)]="user.email" name="email" required>
+          </div>
+
+          <div class="form-group mb-3">
+            <label>Mot de passe</label>
+            <input type="password" class="form-control" [(ngModel)]="user.password" name="password" required>
+          </div>
+
+          <div class="form-group mb-3">
+            <label>Téléphone</label>
+            <input type="text" class="form-control" [(ngModel)]="user.telephone" name="telephone">
+          </div>
+
+         <button 
+  type="submit" 
+  class="btn submit-btn w-100 py-2"
+  [disabled]="registerForm.invalid || isLoading"
+>
+  <span *ngIf="!isLoading">Submit</span>
+  <span *ngIf="isLoading">
+    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+    En cours...
+  </span>
+</button>
+        </form>
+
+       
+      </div>
+    </div>
+  </div>
+</div>

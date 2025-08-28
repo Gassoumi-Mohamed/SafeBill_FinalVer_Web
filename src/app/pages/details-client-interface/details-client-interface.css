@@ -1,0 +1,24 @@
+.card {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: none;
+}
+
+.card-header {
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+.table th {
+  width: 30%;
+  background-color: #f8f9fa;
+}
+.badge.bg-primary {
+  background-color: #007bff !important;
+}
+
+.badge.bg-secondary {
+  background-color: #6c757d !important;
+}
+
+.badge.bg-success {
+  background-color: #28a745 !important;
+}
